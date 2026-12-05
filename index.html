@@ -390,17 +390,23 @@
 
         console.log("分享功能已啟用");
 
-      } catch (error) {
+} catch (error) {
+  console.error("LIFF_INIT_ERROR", {
+    code: error?.code,
+    message: error?.message,
+    cause: error?.cause,
+    error: error
+  });
 
-        appState = "retry";
+  const errorCode = error?.code || "UNKNOWN";
+  const errorMessage = error?.message || String(error);
 
-        shareButton.disabled = false;
-        shareButton.textContent = "重新連線 LINE";
+  statusText.textContent =
+    `LIFF 初始化失敗｜錯誤代碼：${errorCode}｜錯誤訊息：${errorMessage}`;
 
-        showError(error, "LIFF 初始化");
-
-      }
-    }
+  shareButton.disabled = true;
+  shareButton.textContent = "初始化失敗，請回報錯誤";
+}
 
     // ======================================
     // 5. 登入 LINE
