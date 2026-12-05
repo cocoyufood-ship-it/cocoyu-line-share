@@ -1,11 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7e9ef">
+  <meta name="description" content="可可老師 AI短影音與數位行銷，免費攻略分享給好友">
   <title>可可老師｜分享給好友</title>
+
+  <!-- LINE LIFF SDK -->
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
   <style>
     :root {
       --wine: #74344f;
@@ -15,48 +20,172 @@
       --gold: #c49a55;
       --ink: #49313d;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 28px 16px;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(145deg, #f8e8ef, #fff8ee 55%, #eee8f7);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+    * {
+      box-sizing: border-box;
     }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        145deg,
+        #f8e8ef,
+        #fff8ee 55%,
+        #eee8f7
+      );
+      color: var(--ink);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        sans-serif;
+    }
+
     .card {
-      width: min(100%, 480px); padding: 30px 24px 26px;
-      background: rgba(255,255,255,.94); border: 1px solid #f0d9e2;
-      border-radius: 26px; box-shadow: 0 18px 55px rgba(111,54,80,.13);
+      width: min(100%, 480px);
+      padding: 30px 24px 26px;
+      background: rgba(255,255,255,.96);
+      border: 1px solid #f0d9e2;
+      border-radius: 26px;
+      box-shadow: 0 18px 55px rgba(111,54,80,.13);
       text-align: center;
     }
-    .eyebrow { color: var(--pink); font-size: 13px; letter-spacing: .12em; font-weight: 700; }
-    h1 { margin: 10px 0 8px; color: var(--wine); font-size: 27px; line-height: 1.35; }
-    .lead { margin: 0 auto 20px; max-width: 360px; color: #725b66; line-height: 1.8; font-size: 15px; }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 13px;
+      letter-spacing: .12em;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 10px 0 8px;
+      color: var(--wine);
+      font-size: 27px;
+      line-height: 1.4;
+    }
+
+    .lead {
+      margin: 0 auto 20px;
+      max-width: 360px;
+      color: #725b66;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
     .benefits {
-      margin: 18px 0 22px; padding: 16px; border-radius: 18px;
-      background: #fff7f4; text-align: left; line-height: 1.9; font-size: 14px;
+      margin: 18px 0 22px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff7f4;
+      text-align: left;
+      line-height: 1.9;
+      font-size: 14px;
     }
-    .benefits strong { color: var(--wine); }
+
+    .benefits strong {
+      color: var(--wine);
+    }
+
     .button {
-      display: block; width: 100%; border: 0; border-radius: 999px;
-      padding: 16px 18px; color: white; background: linear-gradient(100deg, #b93e75, #7b3c83);
-      font-size: 17px; font-weight: 700; cursor: pointer;
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 16px 18px;
+      color: white;
+      background: linear-gradient(
+        100deg,
+        #b93e75,
+        #7b3c83
+      );
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
       box-shadow: 0 7px 18px rgba(164,58,111,.22);
+      transition: opacity .2s;
     }
-    .button:disabled { opacity: .55; cursor: wait; }
+
+    .button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
     .secondary {
-      display: inline-block; margin-top: 17px; color: #8a536e;
-      font-size: 14px; text-decoration: underline; text-underline-offset: 3px;
+      display: inline-block;
+      margin-top: 17px;
+      color: #8a536e;
+      font-size: 14px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    #status { min-height: 24px; margin: 14px 0 0; color: #806775; font-size: 13px; line-height: 1.6; }
-    .footer { margin-top: 22px; color: #a18a94; font-size: 11px; }
+
+    #status {
+      min-height: 24px;
+      margin: 14px 0 0;
+      color: #806775;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    #status.error {
+      color: #b43c50;
+    }
+
+    #status.success {
+      color: #32875a;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: #a18a94;
+      font-size: 11px;
+    }
+
+    .debug {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fff0f1;
+      color: #9b3548;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .debug.show {
+      display: block;
+    }
   </style>
 </head>
+
 <body>
+
   <main class="card">
-    <div class="eyebrow">COCOYUCO · DIGITAL MARKETING</div>
-    <h1>把好用的 AI 短影音攻略<br>分享給朋友吧！</h1>
-    <p class="lead">邀請朋友一起學習手機拍攝、剪映剪輯與 AI 影音創作，讓好內容被更多人看見。</p>
+
+    <div class="eyebrow">
+      COCOLYUCO · DIGITAL MARKETING
+    </div>
+
+    <h1>
+      把好用的 AI 短影音攻略<br>
+      分享給朋友吧！
+    </h1>
+
+    <p class="lead">
+      邀請朋友一起學習手機拍攝、剪映剪輯與
+      AI 影音創作，讓好內容被更多人看見。
+    </p>
 
     <section class="benefits">
       <strong>🎁 好友可以免費領取</strong><br>
@@ -65,88 +194,353 @@
       ・AI 應用及社群行銷靈感
     </section>
 
-    <button id="shareButton" class="button" type="button" disabled>正在準備分享功能…</button>
-    <a class="secondary" href="https://cocoyufood-ship-it.github.io/videomaster-guide/" target="_blank" rel="noopener">先看看免費攻略</a>
-    <p id="status" role="status" aria-live="polite">正在連線 LINE…</p>
-    <div class="footer">可可老師｜AI短影音與數位行銷</div>
+    <button
+      id="shareButton"
+      class="button"
+      type="button"
+      disabled
+    >
+      正在準備分享功能…
+    </button>
+
+    <a
+      class="secondary"
+      href="https://cocoyufood-ship-it.github.io/videomaster-guide/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      先看看免費攻略
+    </a>
+
+    <p id="status" role="status" aria-live="polite">
+      正在連線 LINE…
+    </p>
+
+    <div id="debug" class="debug"></div>
+
+    <div class="footer">
+      可可老師｜AI短影音與數位行銷
+    </div>
+
   </main>
 
   <script>
-    // 建立 LIFF App 後，將下方字串替換成 LINE Developers 提供的 LIFF ID。
+    // ======================================
+    // 1. LINE LIFF 基本設定
+    // ======================================
+
     const LIFF_ID = "2013011076-a2hcfrcl";
 
-    const shareButton = document.getElementById("shareButton");
-    const statusText = document.getElementById("status");
+    const ENDPOINT_URL =
+      "https://cocoyufood-ship-it.github.io/cocoyu-line-share/";
+
+    const GUIDE_URL =
+      "https://cocoyufood-ship-it.github.io/videomaster-guide/";
+
+    const shareButton =
+      document.getElementById("shareButton");
+
+    const statusText =
+      document.getElementById("status");
+
+    const debugBox =
+      document.getElementById("debug");
+
+    let appState = "loading";
+    let isSharing = false;
+
+    // ======================================
+    // 2. 分享訊息內容
+    // ======================================
 
     const shareMessages = [
       {
         type: "text",
         text:
           "🌷 分享可可老師的 AI 短影音操盤手攻略給你！\n\n" +
-          "想學手機拍攝、剪映剪輯、AI 影音創作，或提升社群內容行銷效率嗎？\n\n" +
+
+          "想學手機拍攝、剪映剪輯、AI 影音創作，" +
+          "或提升社群內容行銷效率嗎？\n\n" +
+
           "🎁 免費領取攻略：\n" +
-          "https://cocoyufood-ship-it.github.io/videomaster-guide/\n\n" +
+          GUIDE_URL + "\n\n" +
+
           "可可老師｜AI短影音與數位行銷\n" +
           "一起學習，讓好內容被更多人看見！"
       }
     ];
 
+    // ======================================
+    // 3. 狀態顯示
+    // ======================================
+
+    function setStatus(message, type = "") {
+      statusText.textContent = message;
+      statusText.className = type;
+    }
+
+    function showError(error, stage) {
+      console.error(stage, error);
+
+      const details = [
+        "錯誤階段：" + stage,
+        "錯誤名稱：" + (error?.name || "未知"),
+        "錯誤代碼：" + (error?.code || "無"),
+        "錯誤訊息：" + (
+          error?.message || String(error)
+        )
+      ].join("\n");
+
+      debugBox.textContent = details;
+      debugBox.classList.add("show");
+
+      setStatus(
+        "發生錯誤，請查看下方錯誤資訊。",
+        "error"
+      );
+    }
+
+    // ======================================
+    // 4. LIFF 初始化
+    // ======================================
+
     async function initializeLiff() {
-      if (LIFF_ID === "請替換成妳的_LIFF_ID") {
-        statusText.textContent = "分享頁面已建立，待填入 LIFF ID 後即可啟用。";
-        shareButton.textContent = "分享功能準備中";
-        return;
-      }
+
+      appState = "loading";
+
+      shareButton.disabled = true;
+      shareButton.textContent = "正在連線 LINE…";
+
+      setStatus("正在初始化 LINE 分享服務…");
+      debugBox.classList.remove("show");
 
       try {
-        await liff.init({ liffId: LIFF_ID });
+
+        // 確認 LIFF SDK 是否成功載入
+
+        if (!window.liff) {
+          throw new Error(
+            "LIFF SDK 未成功載入，請檢查網路或 SDK 網址。"
+          );
+        }
+
+        // 初始化 LIFF
+
+        await liff.init({
+          liffId: LIFF_ID
+        });
+
+        console.log("LIFF 初始化成功");
+
+        // 確認目前登入狀態
 
         if (!liff.isLoggedIn()) {
-          statusText.textContent = "請先登入 LINE，以使用好友分享功能。";
+
+          appState = "login";
+
           shareButton.disabled = false;
-          shareButton.textContent = "登入 LINE";
-          shareButton.onclick = () => liff.login({ redirectUri: window.location.href });
+          shareButton.textContent = "登入 LINE 後開始分享";
+
+          setStatus(
+            "請先登入 LINE，即可選擇好友或群組分享。"
+          );
+
           return;
         }
+
+        // 確認分享選擇器是否可使用
 
         if (!liff.isApiAvailable("shareTargetPicker")) {
-          statusText.textContent = "目前開啟環境不支援 LINE 分享選擇器，請使用 LINE App 開啟。";
-          shareButton.textContent = "請在 LINE App 中開啟";
+
+          appState = "unsupported";
+
+          shareButton.disabled = true;
+          shareButton.textContent = "目前環境不支援分享";
+
+          setStatus(
+            "分享選擇器目前無法使用，請使用 LINE App 開啟 LIFF 連結。",
+            "error"
+          );
+
+          debugBox.textContent =
+            "LINE App 環境：" +
+            (liff.isInClient() ? "是" : "否") +
+            "\nLIFF SDK 版本：" +
+            liff.getVersion() +
+            "\n請確認 LINE Developers 的 shareTargetPicker 已啟用。";
+
+          debugBox.classList.add("show");
+
           return;
         }
 
+        // 分享功能正式啟用
+
+        appState = "share";
+
         shareButton.disabled = false;
-        shareButton.textContent = "選擇好友／群組分享";
-        statusText.textContent = "已準備完成，可以分享給多位好友或群組。";
+
+        shareButton.textContent =
+          "選擇好友／群組分享";
+
+        setStatus(
+          "🎉 LINE 已連線成功！現在可以選擇多位好友或群組分享。",
+          "success"
+        );
+
+        console.log("分享功能已啟用");
+
       } catch (error) {
-        console.error(error);
-        statusText.textContent = "LINE 初始化失敗，請確認 LIFF ID 與 Endpoint URL 設定。";
-        shareButton.textContent = "暫時無法分享";
+
+        appState = "retry";
+
+        shareButton.disabled = false;
+        shareButton.textContent = "重新連線 LINE";
+
+        showError(error, "LIFF 初始化");
+
       }
     }
 
-    shareButton.addEventListener("click", async () => {
-      if (LIFF_ID === "請替換成妳的_LIFF_ID") return;
-      if (!liff.isLoggedIn()) {
-        liff.login({ redirectUri: window.location.href });
+    // ======================================
+    // 5. 登入 LINE
+    // ======================================
+
+    function loginLine() {
+
+      if (!window.liff) {
+        setStatus(
+          "LINE SDK 尚未載入，請重新整理網頁。",
+          "error"
+        );
         return;
       }
+
       try {
-        if (!liff.isApiAvailable("shareTargetPicker")) {
-          statusText.textContent = "請改用 LINE App 開啟此頁面，再進行分享。";
-          return;
-        }
-        const result = await liff.shareTargetPicker(shareMessages, { isMultiple: true });
-        statusText.textContent = result
-          ? "分享已送出，謝謝妳幫忙推薦！"
-          : "已取消分享。";
+
+        liff.login({
+          redirectUri: window.location.href
+        });
+
       } catch (error) {
-        console.error(error);
-        statusText.textContent = "分享未完成，請稍後再試，或確認 LIFF 分享權限已啟用。";
+
+        showError(error, "LINE 登入");
+
       }
+    }
+
+    // ======================================
+    // 6. 多好友及群組分享
+    // ======================================
+
+    async function shareToFriends() {
+
+      if (isSharing) return;
+
+      if (!window.liff) {
+        setStatus("LINE SDK 尚未載入。", "error");
+        return;
+      }
+
+      // 確認登入
+
+      if (!liff.isLoggedIn()) {
+        loginLine();
+        return;
+      }
+
+      // 確認分享 API
+
+      if (!liff.isApiAvailable("shareTargetPicker")) {
+
+        setStatus(
+          "目前環境無法開啟分享選擇器，請使用 LINE App。",
+          "error"
+        );
+
+        return;
+      }
+
+      try {
+
+        isSharing = true;
+
+        shareButton.disabled = true;
+        shareButton.textContent = "正在開啟好友選擇器…";
+
+        setStatus(
+          "請選擇想分享的好友或群組。"
+        );
+
+        // 開啟 LINE 多人分享選擇器
+
+        const result = await liff.shareTargetPicker(
+          shareMessages,
+          {
+            isMultiple: true
+          }
+        );
+
+        if (result && result.status === "success") {
+
+          setStatus(
+            "🎉 分享成功！謝謝妳幫可可老師推薦給好友。",
+            "success"
+          );
+
+        } else {
+
+          setStatus(
+            "已取消分享，歡迎下次再分享給朋友。"
+          );
+
+        }
+
+      } catch (error) {
+
+        showError(error, "好友分享");
+
+      } finally {
+
+        isSharing = false;
+
+        shareButton.disabled = false;
+
+        shareButton.textContent =
+          "選擇好友／群組分享";
+
+      }
+    }
+
+    // ======================================
+    // 7. 按鈕統一事件處理
+    // ======================================
+
+    shareButton.addEventListener("click", async () => {
+
+      if (appState === "login") {
+        loginLine();
+        return;
+      }
+
+      if (appState === "retry") {
+        await initializeLiff();
+        return;
+      }
+
+      if (appState === "share") {
+        await shareToFriends();
+      }
+
     });
 
+    // ======================================
+    // 8. 啟動程式
+    // ======================================
+
     initializeLiff();
+
   </script>
+
 </body>
 </html>
